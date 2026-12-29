@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雲林八年級數學互動教室｜南一二上 第四、五章</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-mode="student">
+  <!-- 頂部導覽列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btn-home" title="回到章節首頁">
+        <span class="brand-badge">雲林數感</span>
+        <span class="brand-title">八年級數學互動教室</span>
+        <span class="brand-sub">115 南一二上</span>
+      </button>
+
+      <div class="topbar-controls">
+        <!-- 老師投影 / 學生練習 雙模式切換 -->
+        <div class="mode-switch" role="group" aria-label="教學模式切換">
+          <button class="mode-btn active" id="btn-mode-student" data-mode="student">
+            <span class="mode-icon">✏️</span> 學生練習
+          </button>
+          <button class="mode-btn" id="btn-mode-teacher" data-mode="teacher">
+            <span class="mode-icon">📽️</span> 老師投影
+          </button>
+        </div>
+
+        <!-- 隨堂小考測驗入口 -->
+        <button class="quiz-trigger-btn" id="btn-quiz" title="進入第四、五章隨堂小考測驗">
+          <span>🎯</span> 小考測驗
+        </button>
+
+        <!-- 畫面批註白板開關 -->
+        <button class="annotate-trigger-btn" id="btn-annotate" title="開啟畫面批註工具（畫線、螢光筆、橡皮擦）">
+          <span>🖊️</span> 畫面批註
+        </button>
+
+        <!-- 老師投影模式專用的字體縮放 -->
+        <div class="font-controls" id="teacher-font-controls" aria-label="投影字體大小">
+          <button class="icon-btn" id="btn-font-down" title="縮小字體">A-</button>
+          <button class="icon-btn" id="btn-font-up" title="放大字體">A+</button>
+        </div>
+
+        <!-- 進度統計徽章與音效開關 -->
+        <button class="icon-btn" id="btn-sound" title="音效已開啟（點擊靜音）">🔊</button>
+        <div class="progress-pill" id="global-progress-pill" title="已完成的互動例題數">
+          <span class="star-icon">⭐</span>
+          <span id="global-stars">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="main-container" id="app-root">
+    <!-- 由 app.js 動態渲染首頁或單元頁面 -->
+  </main>
+
+  <!-- 觸控數學小鍵盤（固定在螢幕底部，點擊數學輸入框自動彈出） -->
+  <div class="math-kb-drawer" id="math-kb-drawer" aria-hidden="true">
+    <div class="math-kb-header">
+      <div class="math-kb-preview">
+        <span class="kb-label">目前輸入：</span>
+        <span class="kb-value" id="kb-preview-value"></span>
+      </div>
+      <div class="math-kb-actions">
+        <button class="kb-action-btn kb-done" id="kb-btn-done">完成 ✓</button>
+        <button class="kb-action-btn kb-close" id="kb-btn-close" aria-label="關閉鍵盤">✕</button>
+      </div>
+    </div>
+    <div class="math-kb-grid" id="math-kb-grid">
+      <!-- 由 mathKeyboard.js 生成 -->
+    </div>
+  </div>
+
+  <!-- 輕量提示吐司 -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- 模組腳本（採傳統 script 載入，確保離線雙擊 index.html 也能正常運作） -->
+  <script src="js/ui/mathFormat.js"></script>
+  <script src="js/ui/mathKeyboard.js"></script>
+  <script src="js/ui/annotator.js"></script>
+  <script src="js/ui/scratchpad.js"></script>
+  <script src="js/ui/celebrate.js"></script>
+  <script src="js/ui/stepEngine.js"></script>
+  <script src="js/units/ch4_1.js"></script>
+  <script src="js/units/ch4_2.js"></script>
+  <script src="js/units/ch4_3.js"></script>
+  <script src="js/units/ch5_1.js"></script>
+  <script src="js/units/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
